@@ -1,18 +1,7 @@
 @extends('admin.layouts.master')
 
 @section('content')
-    @include('admin.layouts.sidebar')
-    <main id="main" class="main">
-
-        <div class="pagetitle">
-            <h1>Dashboard</h1>
-            <nav>
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                    <li class="breadcrumb-item active">Dashboard</li>
-                </ol>
-            </nav>
-        </div><!-- End Page Title -->
+    <div id="page-header" class="page-header">
 
         <section class="section dashboard">
             <div class="row">
@@ -336,7 +325,8 @@
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <th scope="row"><a href="#"><img src="{{ asset('admin/img/product-1.jpg') }}"
+                                                <th scope="row"><a href="#"><img
+                                                            src="{{ asset('admin/img/product-1.jpg') }}"
                                                             alt=""></a></th>
                                                 <td><a href="#" class="text-primary fw-bold">Ut inventore ipsa
                                                         voluptas nulla</a></td>
@@ -345,7 +335,8 @@
                                                 <td>$5,828</td>
                                             </tr>
                                             <tr>
-                                                <th scope="row"><a href="#"><img src="{{ asset('admin/img/product-2.jpg') }}"
+                                                <th scope="row"><a href="#"><img
+                                                            src="{{ asset('admin/img/product-2.jpg') }}"
                                                             alt=""></a></th>
                                                 <td><a href="#" class="text-primary fw-bold">Exercitationem
                                                         similique doloremque</a></td>
@@ -354,7 +345,8 @@
                                                 <td>$4,508</td>
                                             </tr>
                                             <tr>
-                                                <th scope="row"><a href="#"><img src="{{ asset('admin/img/product-3.jpg') }}"
+                                                <th scope="row"><a href="#"><img
+                                                            src="{{ asset('admin/img/product-3.jpg') }}"
                                                             alt=""></a></th>
                                                 <td><a href="#" class="text-primary fw-bold">Doloribus nisi
                                                         exercitationem</a></td>
@@ -363,7 +355,8 @@
                                                 <td>$4,366</td>
                                             </tr>
                                             <tr>
-                                                <th scope="row"><a href="#"><img src="{{ asset('admin/img/product-4.jpg') }}"
+                                                <th scope="row"><a href="#"><img
+                                                            src="{{ asset('admin/img/product-4.jpg') }}"
                                                             alt=""></a></th>
                                                 <td><a href="#" class="text-primary fw-bold">Officiis quaerat sint
                                                         rerum error</a></td>
@@ -372,7 +365,8 @@
                                                 <td>$2,016</td>
                                             </tr>
                                             <tr>
-                                                <th scope="row"><a href="#"><img src="{{ asset('admin/img/product-5.jpg') }}"
+                                                <th scope="row"><a href="#"><img
+                                                            src="{{ asset('admin/img/product-5.jpg') }}"
                                                             alt=""></a></th>
                                                 <td><a href="#" class="text-primary fw-bold">Sit unde debitis
                                                         delectus repellendus</a></td>
@@ -685,5 +679,5 @@
             </div>
         </section>
 
-    </main><!-- End #main -->
+    </div>
 @endsection

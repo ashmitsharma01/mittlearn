@@ -23,7 +23,7 @@
                                     <p class="text-center small">Enter your personal details to create account</p>
                                 </div>
 
-                                <form class="row g-3 needs-validation" novalidate action="{{ route('admin.register.submit') }}">
+                                <form class="row g-3" novalidate action="{{ route('admin.register.submit') }}">
                                     @csrf
                                     <div class="col-12">
                                         <label for="yourName" class="form-label">Name</label>

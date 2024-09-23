@@ -22,14 +22,21 @@
                                     <h5 class="card-title text-center pb-0 fs-4">Login to Your Account</h5>
                                     <p class="text-center small">Enter your useremail & password to login</p>
                                 </div>
-
-                                <form method="POST" action="{{ route('admin.login') }}" class="row g-3 needs-validation"
-                                    novalidate>
+                                @if (session('status'))
+                                    <div class="alert alert-success">
+                                        {{ session('status') }}
+                                    </div>
+                                @endif
+                                @if (session('error'))
+                                    <div class="alert alert-danger">
+                                        {{ session('error') }}
+                                    </div>
+                                @endif
+                                <form method="POST" action="{{ route('admin.login') }}" class="row g-3" novalidate>
                                     @csrf
                                     <div class="col-12">
                                         <label for="yourUsername" class="form-label">Useremail</label>
                                         <div class="input-group has-validation">
-                                            <!-- <span class="input-group-text" id="inputGroupPrepend">@</span> -->
                                             <input id="email" type="email"
                                                 class="form-control @error('email') is-invalid @enderror" name="email"
                                                 value="{{ old('email') }}" required autocomplete="email" autofocus>
@@ -38,7 +45,6 @@
                                                     <strong>{{ $message }}</strong>
                                                 </span>
                                             @enderror
-                                            {{-- <div class="invalid-feedback">Please enter your useremail.</div> --}}
                                         </div>
                                     </div>
 
@@ -47,13 +53,17 @@
                                         <input id="password" type="password"
                                             class="form-control @error('password') is-invalid @enderror" name="password"
                                             required autocomplete="current-password">
-
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror
-                                        {{-- <div class="invalid-feedback">Please enter your password!</div> --}}
+                                    </div>
+
+                                    <!-- Forgot Password Link -->
+                                    <div class="col-12 text-end">
+                                        <a href="{{ route('admin.reset-password') }}" class="small">Forgot
+                                            Password?</a>
                                     </div>
 
                                     <div class="col-12">
@@ -63,22 +73,21 @@
                                             <label class="form-check-label" for="remember">
                                                 {{ __('Remember Me') }}
                                             </label>
-
                                         </div>
-
                                     </div>
+
                                     <div class="col-12">
                                         <button class="btn btn-primary w-100" type="submit">Login</button>
                                     </div>
                                     <div class="col-12">
-                                        <p class="small mb-0">Don't have account? <a
-                                                href="{{ route('admin.register') }}">Create
-                                                an account</a></p>
+                                        <p class="small mb-0">Don't have an account? <a
+                                                href="{{ route('admin.register') }}">Create an account</a></p>
                                     </div>
                                 </form>
 
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -86,6 +95,7 @@
         </section>
 
     </div>
+
 </main>
 
 <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i

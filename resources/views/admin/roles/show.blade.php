@@ -1,37 +1,37 @@
 @extends('admin.layouts.master')
 
 @section('content')
-    @include('admin.layouts.sidebar')
-    <main id="main" class="main">
+    <div id="page-header" class="page-header">
+        <div class="container">
+            <h1>Role Details</h1>
 
-        <div class="row">
-            <div class="col-lg-12 margin-tb">
-                <div class="pull-left">
-                    <h2> Show Role</h2>
+            <div class="card">
+                <div class="card-header">
+                    <h2>{{ $role->role_name }}</h2>
                 </div>
-                <div class="text-end">
-                    <a class="btn btn-primary" href="{{ route('roles.index') }}"> Back</a>
+                <div class="card-body">
+                    <p><strong>Description:</strong> {{ $role->description }}</p>
+                    <p><strong>Status:</strong> {{ $role->is_active ? 'Active' : 'Inactive' }}</p>
                 </div>
+            </div>
+
+            <h3 class="mt-4">Permissions</h3>
+
+            @if ($role->permissions->isEmpty())
+                <p>No permissions assigned to this role.</p>
+            @else
+                <ul class="list-group">
+                    @foreach ($role->permissions as $permission)
+                        <li class="list-group-item">
+                            <strong>{{ $permission->title }}</strong>: {{ $permission->description }}
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
+
+            <div class="mt-4">
+                <a href="{{ route('roles.index') }}" class="btn btn-secondary">Back to Roles List</a>
             </div>
         </div>
-
-
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Name:</strong>
-                    {{ $role->name }}
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Permissions:</strong>
-                    @if (!empty($rolePermissions))
-                        @foreach ($rolePermissions as $v)
-                            <label class="label label-success">{{ $v->name }},</label>
-                        @endforeach
-                    @endif
-                </div>
-            </div>
-        </div>
-    @endsection
+    </div>
+@endsection

@@ -1,18 +1,35 @@
 @extends('admin.layouts.master')
 
 @section('content')
-    @include('admin.layouts.sidebar')
-    <main id="main" class="main">
+    <div id="page-header" class="page-header">
 
-        <div class="row">
-            <div class="col-lg-12 margin-tb">
-                <div class="pull-left">
-                    <h2>Create New Role</h2>
+        <div class="container">
+            <h1>Create Role</h1>
+            <form action="{{ route('roles.store') }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <label for="role_name" class="form-label">Role Name</label>
+                    <input type="text" class="form-control" id="role_name" name="role_name" required>
                 </div>
-                <div class="text-end">
-                    <a class="btn btn-primary" href="{{ route('roles.index') }}"> Back</a>
+
+                <div class="mb-3">
+                    <label for="role_slug" class="form-label">Role Slug</label>
+                    <select class="form-select" id="role_slug" name="role_slug" required>
+                        <option value="admin">Admin</option>
+                        <option value="school_admin">School Admin</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="student">Student</option>
+                        <option value="parent">Parent</option>
+                    </select>
                 </div>
-            </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create Role</button>
+            </form>
         </div>
 
 
@@ -26,32 +43,6 @@
                 </ul>
             </div>
         @endif
+    </div>
 
-
-        {!! Form::open(['route' => 'roles.store', 'method' => 'POST']) !!}
-        <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Name:</strong>
-                    {!! Form::text('name', null, ['placeholder' => 'Name', 'class' => 'form-control']) !!}
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Permission:</strong>
-                    <br />
-                    @foreach ($permission as $value)
-                        <label>{{ Form::checkbox('permission[]', $value->id, false, ['class' => 'name']) }}
-                            {{ $value->name }}</label>
-                        <br />
-                    @endforeach
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-                <button type="submit" class="btn btn-primary">Submit</button>
-            </div>
-        </div>
-        {!! Form::close() !!}
-
-
-    @endsection
+@endsection
