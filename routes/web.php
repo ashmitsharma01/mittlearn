@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\admin\auth\AdminAuthController;
+use App\Http\Controllers\admin\BlogController;
 use App\Http\Controllers\admin\DashboardController;
 use App\Http\Controllers\admin\roles\PermissionController;
 use App\Http\Controllers\admin\roles\RoleController;
@@ -43,8 +44,20 @@ Route::prefix('admin')->group(function () {
         Route::post('/admin/permissions/assign-to-role', [PermissionController::class, 'assignToRole'])->name('admin.permissions.assignToRole');
         Route::post('/admin/permissions/assign-to-user', [PermissionController::class, 'assignToUser'])->name('admin.permissions.assignToUser');
 
+        
         Route::get('dashboard', [DashboardController::class, 'dashboard'])->name('admin.dashboard');
         Route::get('profile', [DashboardController::class, 'profile'])->name('admin.profile');
+
+        //by ashmit
+        Route::get('blog/create', [BlogController::class, 'blog_create'])->name('blog.create');
+        Route::post('blog/store', [BlogController::class, 'blog_store'])->name('blog.store');
+        Route::get('blog/index', [BlogController::class, 'blog_show'])->name('blog.index');
+        Route::get('blog/edit/{id}', [BlogController::class, 'blog_edit'])->name('blog.edit');
+        Route::post('blog/update/{id}', [BlogController::class, 'blog_update'])->name('blog.update');
+        Route::get('blog/delete/{id}', [BlogController::class, 'blog_delete'])->name('blog.delete');
+
+
+
     });
 
 });
