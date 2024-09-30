@@ -10,11 +10,18 @@ class BreadcrumbMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        // Define breadcrumbs for each route
         $routeName = Route::currentRouteName();
-        $breadcrumbs = [];
+        $breadcrumbs = $this->getBreadcrumbs($routeName, $request);
 
-        $breadcrumbMap = [
+        // Share breadcrumbs with all views
+        view()->share('breadcrumbs', $breadcrumbs);
+
+        return $next($request);
+    }
+
+    protected function getBreadcrumbs($routeName, Request $request)
+    {
+        $baseBreadcrumbs = [
             'admin.dashboard' => [
                 ['title' => 'Home', 'url' => route('admin.dashboard')],
                 ['title' => 'Dashboard', 'url' => ''],
@@ -31,16 +38,22 @@ class BreadcrumbMiddleware
                 ['title' => 'Home', 'url' => route('admin.dashboard')],
                 ['title' => 'Profile', 'url' => route('admin.profile')],
             ],
-            // Add more routes and breadcrumb mappings here as needed
+            'blog.index' => [
+                ['title' => 'Home', 'url' => route('admin.dashboard')],
+                ['title' => 'Blogs', 'url' => route('blog.index')],
+            ],
+            'blog.edit' => function () use ($request) {
+                $id = $request->route('id');
+                return [
+                    ['title' => 'Home', 'url' => route('admin.dashboard')],
+                    ['title' => 'Blogs', 'url' => route('blog.index')],
+                    ['title' => 'Edit', 'url' => route('blog.edit', ['id' => $id])],
+                ];
+            },
         ];
 
-        if (isset($breadcrumbMap[$routeName])) {
-            $breadcrumbs = $breadcrumbMap[$routeName];
-        }
-
-        // Share breadcrumbs with all views
-        view()->share('breadcrumbs', $breadcrumbs);
-
-        return $next($request);
+        return isset($baseBreadcrumbs[$routeName])
+            ? (is_callable($baseBreadcrumbs[$routeName]) ? $baseBreadcrumbs[$routeName]() : $baseBreadcrumbs[$routeName])
+            : [];
     }
 }
