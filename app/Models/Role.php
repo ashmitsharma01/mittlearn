@@ -7,11 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Role extends Model
 {
-    protected $fillable = ['role_name', 'role_slug', 'description', 'is_active'];
+    protected $fillable = ['role_name', 'description', 'is_active','role_slug'];
 
     public function permissions()
     {
         return $this->belongsToMany(Permission::class, 'role_permissions');
+    }
+    public function users()
+    {
+        return $this->hasMany(UserRole::class, 'role_slug', 'role_slug');
     }
 
 }

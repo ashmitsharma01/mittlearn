@@ -9,7 +9,7 @@
 
                         <div class="d-flex justify-content-center py-4">
                             <a href="{{ url('/') }}" class="logo d-flex align-items-center w-auto">
-                                <!-- <img src="{{ asset(path: 'images/mittlearn-logo.png') }}"> -->
+                                <!-- <img src="{{ asset(path: 'images/mittlearn-logo.svg') }}"> -->
                                 <span class="d-none d-lg-block">Mittlearn</span>
                             </a>
                         </div><!-- End Logo -->

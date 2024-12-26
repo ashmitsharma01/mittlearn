@@ -12,7 +12,6 @@ class BreadcrumbMiddleware
     {
         $routeName = Route::currentRouteName();
         $breadcrumbs = $this->getBreadcrumbs($routeName, $request);
-
         // Share breadcrumbs with all views
         view()->share('breadcrumbs', $breadcrumbs);
 
@@ -22,34 +21,48 @@ class BreadcrumbMiddleware
     protected function getBreadcrumbs($routeName, Request $request)
     {
         $baseBreadcrumbs = [
-            'admin.dashboard' => [
-                ['title' => 'Home', 'url' => route('admin.dashboard')],
+            'dashboard' => [
+                ['title' => 'Home', 'url' => route('dashboard')],
                 ['title' => 'Dashboard', 'url' => ''],
             ],
             'permissions.index' => [
-                ['title' => 'Home', 'url' => route('admin.dashboard')],
+                ['title' => 'Home', 'url' => route('dashboard')],
                 ['title' => 'Permissions', 'url' => route('permissions.index')],
             ],
             'roles.index' => [
-                ['title' => 'Home', 'url' => route('admin.dashboard')],
+                ['title' => 'Home', 'url' => route('dashboard')],
                 ['title' => 'Roles', 'url' => route('roles.index')],
             ],
-            'admin.profile' => [
-                ['title' => 'Home', 'url' => route('admin.dashboard')],
-                ['title' => 'Profile', 'url' => route('admin.profile')],
+            'profile' => [
+                ['title' => 'Home', 'url' => route('dashboard')],
+                ['title' => 'Profile', 'url' => route('profile')],
             ],
-            'blog.index' => [
-                ['title' => 'Home', 'url' => route('admin.dashboard')],
-                ['title' => 'Blogs', 'url' => route('blog.index')],
+            //Email index Breadcrumbs
+            'email-template.index' => [
+                ['title' => 'Home', 'url' => route('dashboard')],
+                ['title' => 'Email Templates', 'url' => route('email-template.index')],
             ],
-            'blog.edit' => function () use ($request) {
+            'email-template.add' => [
+                ['title' => 'Home', 'url' => route('dashboard')],
+                ['title' => 'Email Templates', 'url' => route('email-template.index')],
+                ['title' => 'Add New', 'url' => route('email-template.add')],
+            ],
+            'email-template.edit' => function () use ($request) {
                 $id = $request->route('id');
+
                 return [
-                    ['title' => 'Home', 'url' => route('admin.dashboard')],
-                    ['title' => 'Blogs', 'url' => route('blog.index')],
-                    ['title' => 'Edit', 'url' => route('blog.edit', ['id' => $id])],
+                    ['title' => 'Home', 'url' => route('dashboard')],
+                    ['title' => 'Email Templates', 'url' => route('email-template.index')],
+                    ['title' => 'Edit', 'url' => route('email-template.edit', ['id' => $id])],
                 ];
             },
+            'home.page-content' => [
+                ['title' => 'Home', 'url' => route('dashboard')],
+                ['title' => 'Website Pages', 'url' => route('home.page-content')],
+            ],
+           
+           
+
         ];
 
         return isset($baseBreadcrumbs[$routeName])

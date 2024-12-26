@@ -7,12 +7,6 @@ use Illuminate\Support\Facades\Auth;
 
 class ChangePasswordRequest extends FormRequest
 {
-    public function authorize()
-    {
-        // Allows only authenticated users to change their password
-        return Auth::check();
-    }
-
     public function rules()
     {
         return [

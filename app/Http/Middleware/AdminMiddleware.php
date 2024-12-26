@@ -4,8 +4,9 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
+
 class AdminMiddleware
 {
     /**
@@ -21,5 +22,15 @@ class AdminMiddleware
         }
 
         return redirect('/login');
+        
+        //here 'files/*' have to be replaced by your download url.
+        if ($request->is('files/*')) {
+            // Skip adding the CORS headers for URLs starting with '/uploads/'
+            return $next($request);
+        }
+
+        return $next($request)
+            ->header('Access-Control-Allow-Origin', '*');
     }
+
 }

@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\OtpSession;
+use App\Models\User;
 use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class ResetPasswordController extends Controller
 {
@@ -16,7 +20,7 @@ class ResetPasswordController extends Controller
     | and uses a simple trait to include this behavior. You're free to
     | explore this trait and override any methods you wish to tweak.
     |
-    */
+     */
 
     use ResetsPasswords;
 
@@ -26,4 +30,28 @@ class ResetPasswordController extends Controller
      * @var string
      */
     protected $redirectTo = '/home';
+
+    public function resetPassword()
+    {
+        return view('auth.passwords.reset');
+    }
+
+    public function resetPasswordSubmit(Request $request)
+    {
+        $request->validate([
+            'password' => 'required|min:8',
+            'password_confirmation' => 'required|same:password',
+        ]);
+
+        $otpSession = OtpSession::where('mobile_email', $request->username)->first();
+
+        $user = User::find($otpSession->session_id);
+
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        return redirect()->route('login')
+            ->with('status', 'Password has been reset!');
+    }
+
 }

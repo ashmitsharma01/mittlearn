@@ -9,8 +9,9 @@
 
                         <div class="d-flex justify-content-center py-4">
                             <a href="{{ url('/') }}" class="logo d-flex align-items-center w-auto">
-                                <!-- <img src="{{ asset(path: 'images/mittlearn-logo.png') }}"> -->
-                                <span class="d-none d-lg-block">Mittlearn</span>
+                                <a href="{{ route('/') }}"><img src="{{ asset(config('constants.SITE_LOGO')) }}"
+                                        alt="" width="200" /></a>
+                                {{-- <span class="d-none d-lg-block">Mittlearn</span> --}}
                             </a>
                         </div><!-- End Logo -->
 
@@ -28,19 +29,20 @@
                                     </div>
                                 @endif
                                 @if (session('error'))
-                                    <div class="alert alert-danger">
-                                        {{ session('error') }}
-                                    </div>
+                                    <span>
+                                        <label class="error">{{ session('error') }}</label>
+                                    </span>
                                 @endif
                                 <form method="POST" action="{{ route('admin.login') }}" class="row g-3" novalidate>
                                     @csrf
                                     <div class="col-12">
-                                        <label for="yourUsername" class="form-label">Useremail</label>
+                                        <label for="yourUsername" class="form-label">Username</label>
                                         <div class="input-group has-validation">
-                                            <input id="email" type="email"
-                                                class="form-control @error('email') is-invalid @enderror" name="email"
-                                                value="{{ old('email') }}" required autocomplete="email" autofocus>
-                                            @error('email')
+                                            <input id="username" type="username"
+                                                class="form-control @error('username') is-invalid @enderror"
+                                                name="username" value="{{ old('username') }}" required
+                                                autocomplete="username" autofocus>
+                                            @error('username')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
                                                 </span>
@@ -49,15 +51,20 @@
                                     </div>
 
                                     <div class="col-12">
-                                        <label for="yourPassword" class="form-label">Password</label>
-                                        <input id="password" type="password"
-                                            class="form-control @error('password') is-invalid @enderror" name="password"
-                                            required autocomplete="current-password">
-                                        @error('password')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
+                                        <label class="form-label">Password</label>
+                                        <div class="position-relative">
+                                            <input
+                                                class="form-control w-100 pe-5 @error('password') is-invalid @enderror"
+                                                id="password" type="password" placeholder="" name="password"
+                                                autocomplete="current-password">
+                                            <span class="eyeInput eye_icon" data-id="password"
+                                                onclick="togglePassword()">
+                                                <i id="eyeIcon" class="bi bi-eye-slash"></i>
                                             </span>
-                                        @enderror
+                                            @error('password')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
                                     </div>
 
                                     <!-- Forgot Password Link -->
@@ -79,10 +86,10 @@
                                     <div class="col-12">
                                         <button class="btn btn-primary w-100" type="submit">Login</button>
                                     </div>
-                                    <div class="col-12">
+                                    {{-- <div class="col-12">
                                         <p class="small mb-0">Don't have an account? <a
                                                 href="{{ route('admin.register') }}">Create an account</a></p>
-                                    </div>
+                                    </div> --}}
                                 </form>
 
                             </div>
@@ -100,5 +107,20 @@
 
 <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
         class="bi bi-arrow-up-short"></i></a>
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById("password");
+        const eyeIcon = document.getElementById("eyeIcon");
 
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            eyeIcon.classList.remove("bi-eye-slash");
+            eyeIcon.classList.add("bi-eye");
+        } else {
+            passwordInput.type = "password";
+            eyeIcon.classList.remove("bi-eye");
+            eyeIcon.classList.add("bi-eye-slash");
+        }
+    }
+</script>
 @include('admin.layouts.footer-links')

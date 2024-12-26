@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+    use HasApiTokens, HasFactory, Notifiable;
     /**
      * The attributes that are mass assignable.
      *
@@ -20,7 +19,14 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'mobile_no',
+        'access_code',
         'password',
+        'image',
+        'status',
+        'created_by',
+        'is_email_verified',
+        'is_mobile_verified',
     ];
 
     /**
@@ -44,5 +50,32 @@ class User extends Authenticatable
     public function permissions()
     {
         return $this->belongsToMany(Permission::class, 'user_permissions');
+    }
+
+    public function userRole()
+    {
+        return $this->hasOne(UserRole::class, 'user_id')->with('role');
+    }
+
+    public function userAdditionalDetail()
+    {
+        return $this->hasOne(UserAdditionalDetail::class, 'user_id')->with('classes');
+    }
+    public function userRoles()
+    {
+        return $this->hasMany(UserRole::class);
+    }
+    public function studentDetails()
+    {
+        return $this->hasOne(StudentDetails::class, 'user_id');
+    }
+
+    public function schoolDetails()
+    {
+        return $this->hasOne(Schools::class, 'user_id');
+    }
+    public function accessCodes()
+    {
+        return $this->hasMany(AccessCode::class, 'user_id');
     }
 }

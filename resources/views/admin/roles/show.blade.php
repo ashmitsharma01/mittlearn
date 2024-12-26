@@ -1,5 +1,4 @@
 @extends('admin.layouts.master')
-
 @section('content')
     <div id="page-header" class="page-header">
         <div class="container">

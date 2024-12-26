@@ -20,12 +20,31 @@ class AdminAuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('username', 'password');
         $remember = $request->has('remember');
 
+        if (preg_match('/@/', $credentials['username'])) {
+            $credentials = [
+                'email' => $credentials['username'],
+                'password' => $credentials['password'],
+            ];
+        } else {
+            $credentials = [
+                'mobile_no' => $credentials['username'],
+                'password' => $credentials['password'],
+            ];
+        }
+
+        // Attempt login with credentials
         if (Auth::attempt($credentials, $remember)) {
-            if (Auth::user()->is_admin) {
-                return redirect()->route('admin.dashboard');
+            $user = Auth::user();
+            if ($user->is_admin) {
+
+                // NOTE: This is a temporary solution. These commands should be removed when a cron job is registered on the live server.
+                \Artisan::call('access-code:update-status');
+                \Artisan::call('subscriptions:update-status');
+
+                return redirect()->route('dashboard');
             } else {
                 Auth::logout();
                 return redirect()->route('admin.login')->withErrors('You are not an admin');
@@ -33,10 +52,11 @@ class AdminAuthController extends Controller
         }
         return redirect()->route('admin.login')->withErrors('Login details are incorrect');
     }
-    // public function registerShow()
-    // {
-    //     return view('admin.auth.register');
-    // }
+
+    public function registerShow()
+    {
+        return view('admin.auth.register');
+    }
     public function resetPasswordShow()
     {
         return view('admin.auth.varify');
@@ -46,7 +66,7 @@ class AdminAuthController extends Controller
     {
         $request->validate(['email' => 'required|email']);
 
-        $user = User::where('email', $request->email)->first();
+        $user = User::where('email', $request->email)->Flogfirst();
 
         if (!$user) {
             return back()->with('error', 'Email is not registered.');
@@ -56,8 +76,8 @@ class AdminAuthController extends Controller
         $status = Password::sendResetLink($request->only('email'));
 
         return $status === Password::RESET_LINK_SENT
-            ? redirect()->route('admin.login')->with('status', 'Password reset link has been sent to your email.')
-            : redirect()->route('admin.login')->withErrors(['email' => 'Failed to send reset link. Please try again later.']);
+        ? redirect()->route('admin.login')->with('status', 'Password reset link has been sent to your email.')
+        : redirect()->route('admin.login')->withErrors(['email' => 'Failed to send reset link. Please try again later.']);
     }
 
     // Send OTP via SMS for mobile number verification (Dummy)
@@ -82,28 +102,40 @@ class AdminAuthController extends Controller
         return back()->with('status', 'OTP has been sent to your mobile number.');
     }
 
-
     public function changePassword(ChangePasswordRequest $request)
     {
+        // Validate the request
+        $request->validate([
+            'password' => 'required', // Current password
+            'newpassword' => 'required|min:8|confirmed', // New password with confirmation
+        ]);
 
-        // Get the current logged-in user
+        // Get the currently authenticated user
         $user = Auth::user();
 
-        // Check if the current password is correct
+        // Verify the current password
         if (!Hash::check($request->password, $user->password)) {
-            return back()->with(['error', 'Current password is incorrect']);
+            return back()->withErrors(['password' => 'The current password is incorrect.']);
+        }
+
+        // Check if the new password is the same as the old password
+        if (Hash::check($request->newpassword, $user->password)) {
+            return back()->withErrors(['newpassword' => 'The new password cannot be the same as the current password.']);
         }
 
         // Update the user's password
         $user->password = Hash::make($request->newpassword);
         $user->save();
 
-        // Return success response or redirect
+        // Return success response
         return back()->with('status', 'Password successfully changed!');
     }
+
     public function logout()
     {
         Auth::logout();
+
         return redirect()->route('admin.login');
     }
+
 }

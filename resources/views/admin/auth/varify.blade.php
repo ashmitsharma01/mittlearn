@@ -9,7 +9,7 @@
 
                         <div class="d-flex justify-content-center py-4">
                             <a href="{{ url('/') }}" class="logo d-flex align-items-center w-auto">
-                                <!-- <img src="{{ asset(path: 'images/mittlearn-logo.png') }}"> -->
+                                <!-- <img src="{{ asset(path: 'images/mittlearn-logo.svg') }}"> -->
                                 <span class="d-none d-lg-block">Mittlearn</span>
                             </a>
                         </div><!-- End Logo -->
@@ -29,9 +29,9 @@
                                 @endif
                                 <!-- Display an error message -->
                                 @if (session('error'))
-                                    <div class="alert alert-danger">
-                                        {{ session('error') }}
-                                    </div>
+                                    <span>
+                                        <label class="error">{{ session('error') }}</label>
+                                    </span>
                                 @endif
                                 <div class="mb-3">
                                     <ul class="nav nav-tabs" id="myTab" role="tablist">

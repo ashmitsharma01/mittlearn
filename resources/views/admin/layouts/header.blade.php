@@ -2,9 +2,8 @@
     <header id="header" class="header fixed-top d-flex align-items-center">
 
         <div class="d-flex align-items-center justify-content-between">
-            <a href="{{ route('admin.dashboard') }}" class="logo d-flex align-items-center">
-                <img class="main-logo" src="{{ asset(path: 'images/mittlearn-favicon.png') }}">
-                <span class="d-none d-lg-block">Mittlearn</span>
+            <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
+                <img src="{{ asset(config('constants.SITE_LOGO')) }}" alt="" width="200" height="auto"/>
             </a>
             <i class="bi bi-list toggle-sidebar-btn"></i>
         </div><!-- End Logo -->
@@ -26,81 +25,59 @@
                 </li><!-- End Search Icon-->
 
                 <li class="nav-item dropdown">
+                    <!-- Dropdown Button -->
+                    <a class="btn btn-primary btn-sm me-4" href="#" data-bs-toggle="dropdown">Quick Action</a>
 
-                    <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
-                        <i class="bi bi-bell"></i>
-                        <span class="badge bg-primary badge-number">4</span>
-                    </a><!-- End Notification Icon -->
-
+                    <!-- Dropdown Menu -->
                     <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
-                        <li class="dropdown-header">
-                            You have 4 new notifications
-                            <a href="#"><span class="badge rounded-pill bg-primary p-2 ms-2">View all</span></a>
+                        <li class="notification-item">
+                            <a href="{{ route('category.index') }}" class="dropdown-item py-1 small">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-plus-circle text-primary fs-6 me-2"></i>
+                                    <div class="small">
+                                        Create Group
+                                    </div>
+                                </div>
+                            </a>
                         </li>
+
+
                         <li>
                             <hr class="dropdown-divider">
                         </li>
+
 
                         <li class="notification-item">
-                            <i class="bi bi-exclamation-circle text-warning"></i>
-                            <div>
-                                <h4>Lorem Ipsum</h4>
-                                <p>Quae dolorem earum veritatis oditseno</p>
-                                <p>30 min. ago</p>
-                            </div>
+                            <a href="{{ route('user.index') }}" class="dropdown-item py-1 small">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-person-plus text-warning fs-6"></i>
+                                    <div class="small">
+                                        Create User
+                                    </div>
+                                </div>
+                            </a>
                         </li>
-
                         <li>
                             <hr class="dropdown-divider">
                         </li>
+
 
                         <li class="notification-item">
-                            <i class="bi bi-x-circle text-danger"></i>
-                            <div>
-                                <h4>Atque rerum nesciunt</h4>
-                                <p>Quae dolorem earum veritatis oditseno</p>
-                                <p>1 hr. ago</p>
-                            </div>
+                            <a href="{{ route('plans.index') }}" class="dropdown-item py-1 small">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-plus-circle text-success fs-6"></i>
+                                    <div class="small">
+                                        Create Subcription Plan
+                                    </div>
+                                </div>
+                            </a>
                         </li>
+                    </ul>
+                </li>
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
 
-                        <li class="notification-item">
-                            <i class="bi bi-check-circle text-success"></i>
-                            <div>
-                                <h4>Sit rerum fuga</h4>
-                                <p>Quae dolorem earum veritatis oditseno</p>
-                                <p>2 hrs. ago</p>
-                            </div>
-                        </li>
 
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
-                        <li class="notification-item">
-                            <i class="bi bi-info-circle text-primary"></i>
-                            <div>
-                                <h4>Dicta reprehenderit</h4>
-                                <p>Quae dolorem earum veritatis oditseno</p>
-                                <p>4 hrs. ago</p>
-                            </div>
-                        </li>
-
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-                        <li class="dropdown-footer">
-                            <a href="#">Show all notifications</a>
-                        </li>
-
-                    </ul><!-- End Notification Dropdown Items -->
-
-                </li><!-- End Notification Nav -->
-
-                <li class="nav-item dropdown">
+                {{--  <li class="nav-item dropdown">
 
                     <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
                         <i class="bi bi-chat-left-text"></i>
@@ -167,8 +144,7 @@
 
                     </ul><!-- End Messages Dropdown Items -->
 
-                </li><!-- End Messages Nav -->
-
+                </li><!-- End Messages Nav -->    --}}
                 <li class="nav-item dropdown pe-3">
 
                     <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#"
@@ -186,7 +162,7 @@
                         </li>
 
                         <li>
-                            <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.profile') }}">
+                            <a class="dropdown-item d-flex align-items-center" href="{{ route('profile') }}">
                                 <i class="bi bi-person"></i>
                                 <span>My Profile</span>
                             </a>
@@ -195,17 +171,17 @@
                             <hr class="dropdown-divider">
                         </li>
 
-                        <li>
+                        {{-- <li>
                             <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
                                 <i class="bi bi-gear"></i>
-                                <span>Account Settings</span>
+                                <span>Change Password</span>
                             </a>
                         </li>
                         <li>
                             <hr class="dropdown-divider">
-                        </li>
+                        </li> --}}
 
-                        <li>
+                        {{-- <li>
                             <a class="dropdown-item d-flex align-items-center" href="pages-faq.html">
                                 <i class="bi bi-question-circle"></i>
                                 <span>Need Help?</span>
@@ -213,7 +189,7 @@
                         </li>
                         <li>
                             <hr class="dropdown-divider">
-                        </li>
+                        </li> --}}
 
                         <li>
                             <a class="dropdown-item d-flex align-items-center" href="{{ route('admin.logout') }}">
